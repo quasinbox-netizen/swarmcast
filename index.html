@@ -594,7 +594,15 @@ function step(){
   if(round>=maxRounds)finish();
   refresh();
 }
-function finish(){finished=true;paused=false;$("#pause").disabled=true;updateStatus();toast(L("Simulation finished — forecast ready","Symulacja skończona — prognoza gotowa"));saveRecent();}
+function finish(){finished=true;paused=false;$("#pause").disabled=true;updateStatus();toast(L("Simulation finished — forecast ready","Symulacja skończona — prognoza gotowa"));saveRecent();
+  if(!headless&&window.parent!==window){if(!(mc&&mc.key===mcKey()))monteCarlo();tellParent("finished");}}
+/* Embedded in a page of the SAME origin (e.g. the owner's Business Brain serving this file locally): hand it the result.
+   postMessage targets location.origin only, so a page on another site that embeds Swarmcast receives nothing. */
+function tellParent(type){if(headless||window.parent===window)return;const s=history.at(-1);if(!s)return;
+  const m=mc&&mc.key===mcKey()?{n:mc.N,rounds:mc.rounds,p10:mc.p10,p50:mc.p50,p90:mc.p90,wins:mc.wins}:null,r=readSummary();
+  try{window.parent.postMessage({app:"swarmcast",v:1,type,idea:IDEA,agents:agents.length,rounds:round,mix:MIX.id,
+    support:s.sup,oppose:s.opp,mean:s.mean,alternate:m,
+    reading:{frame:r.frame,topics:r.doms,softeners:r.mods,hitHardest:r.againstR,mostOnBoard:r.forrR}},location.origin);}catch{}}
 
 /* ---------- alternate crowds (Monte Carlo) ----------
    Re-runs the same idea with different random people and connections, replaying the user's events at the same rounds.
@@ -1165,7 +1173,7 @@ document.addEventListener("click",e=>{
   const t=e.target;
   if(t.dataset?.nudge!=null)return;
   if(t.id==="goLive"){setView(null);return;}
-  if(t.id==="mcRun"){monteCarlo();renderReport();toast(L("40 alternate crowds simulated","Policzono 40 innych tłumów"));return;}
+  if(t.id==="mcRun"){monteCarlo();renderReport();if(finished)tellParent("alternate");toast(L("40 alternate crowds simulated","Policzono 40 innych tłumów"));return;}
   if(t.id==="pinBase"){pinBaseline();return;}
   if(t.id==="benchRun"){t.disabled=true;t.textContent="Running…";setTimeout(()=>{runBenchmark();renderBench();},30);return;}
   if(t.id==="advRun"){t.disabled=true;t.textContent="Testing…";setTimeout(()=>{runAdvisor();renderAdvisor();},30);return;}
@@ -1184,8 +1192,9 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select")||!agents.length)return;
   if(e.key===" "){e.preventDefault();$("#pause").click();}else if(e.key==="n"||e.key==="N")$("#stepBtn").click();else if(e.key==="e"||e.key==="E")$("#evBtn").click();else if((e.key==="r"||e.key==="R")&&lastTab==="live")startReplay();});
 
-// shared link: #idea=...&a=..&r=..
+// shared link: #idea=...&a=..&r=..&l=pl
 const hp=new URLSearchParams(location.hash.slice(1));
+if(hp.get("l")==="pl"||hp.get("l")==="en")LANG=hp.get("l");   // &l=pl: language for this run only (not remembered)
 if(hp.get("idea")){const idea=hp.get("idea").slice(0,280);$("#idea").value=idea;
   const n=clamp(+hp.get("a")||48,20,90),r=clamp(+hp.get("r")||20,5,200),mix=parseMix(hp.get("m"),hp.get("c"));setMixUI(mix);
   $("#nAgents").value=n;$("#oAgents").textContent=n;start(idea,n,r,Math.floor(Math.abs(+hp.get("s")||0))%1e9,mix);}

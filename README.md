@@ -34,6 +34,12 @@ The simulation is one static file (`index.html`) with no build step. It runs in 
 
 Keyboard: `Space` pause/resume, `N` next round, `E` event panel, `R` replay.
 
+## Embedding (Business Brain)
+
+- `#…&l=pl` (or `l=en`) sets the language for that run only.
+- When `index.html` runs inside an iframe of a page on the **same origin**, it sends that page one `postMessage` when the run finishes: `{app:"swarmcast", v:1, type:"finished", idea, agents, rounds, mix, support, oppose, mean, alternate:{n, rounds, p10, p50, p90, wins}, reading}`. Before sending, it runs the 40 alternate crowds, so `alternate` is filled in. Re-running "How sure is this?" later sends `type:"alternate"`.
+- The message targets `location.origin` only. A page on another site that embeds Swarmcast receives nothing. The owner's Business Brain serves a copy of this file locally and stores the numbers with the project's analysis, labelled as a rule-based simulation.
+
 ## Optional AI voices (`api/agent.js`)
 
 When the Vercel project has `ANTHROPIC_API_KEY` set, an "AI voices" switch appears. Claude then writes the answers in interviews and up to 24 posts per run, from the six most influential personas. The numbers stay rule-based; the model only puts a persona's current stance into words.
