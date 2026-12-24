@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Old rule engine on the survey questions</title><pre id="o">running</pre>
+<script type="module">
+// Runs the free rule-based simulation on every survey question (same origin iframes) and shows JSON for eval/old-engine.json.
+const {items}=await(await fetch("items.json")).json(),out={};
+addEventListener("message",e=>{const m=e.data;if(e.origin!==location.origin||m?.app!=="swarmcast"||m.type!=="finished")return;
+  const it=items.find(i=>i.idea.slice(0,280)===m.idea);if(it)out[it.id]=Math.round(m.alternate.p50*1000)/10;
+  document.querySelector("#o").textContent=(Object.keys(out).length===items.length?"DONE ":`running ${Object.keys(out).length}/${items.length} `)+JSON.stringify(out);});
+for(const i of items){const f=document.createElement("iframe");f.style.cssText="width:300px;height:200px";f.src="../index.html#"+new URLSearchParams({idea:i.idea.slice(0,280),a:48,r:20,l:"en"});document.body.append(f);}
+</script>

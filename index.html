@@ -177,7 +177,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:20px 0 30px}
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo" id="home" title="Home">◎</div><b>Swarmcast</b><span data-i="tagline">· crowd-simulation forecasting</span><span class="lang"><button data-lang="en">EN</button><button data-lang="pl">PL</button></span></header>
+  <header><div class="logo" id="home" title="Home">◎</div><b>Swarmcast</b><span data-i="tagline">· crowd-simulation forecasting</span><a id="toPanel" href="panel.html" hidden style="color:var(--acc);font-size:13px;margin-left:8px;white-space:nowrap" data-i="toPanel">AI opinion panel</a><span class="lang"><button data-lang="en">EN</button><button data-lang="pl">PL</button></span></header>
 
   <section id="landing">
     <div class="hero">
@@ -322,7 +322,7 @@ const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearT
 /* ---------- language (EN / PL) ---------- */
 let LANG=(()=>{let s=null;try{s=localStorage.getItem("swarmcast.lang");}catch{}return s==="pl"||s==="en"?s:(navigator.language||"").toLowerCase().startsWith("pl")?"pl":"en";})();
 const L=(en,pl)=>LANG==="pl"?pl:en;
-const I18N={tagline:"· prognozy z symulacji tłumu",eyebrow:"Pomysł na wejściu → tłum na wyjściu",h1:"Przećwicz przyszłość<br>na <em>symulowanym tłumie</em>",
+const I18N={toPanel:"Panel opinii AI",tagline:"· prognozy z symulacji tłumu",eyebrow:"Pomysł na wejściu → tłum na wyjściu",h1:"Przećwicz przyszłość<br>na <em>symulowanym tłumie</em>",
  sub:"Opisz produkt, przepis albo ogłoszenie. Swarmcast tworzy populację person, łączy je w sieć społeczną i pozwala im się kłócić. Steruj na żywo: wrzucaj wiadomości, zmieniaj komuś zdanie, podbijaj posty — a potem czytaj prognozę i rozmawiaj z kimkolwiek z tłumu.",
  ideaPh:"np. Od przyszłego roku miasto pobierze 20 zł za każdy samochód wjeżdżający do centrum w dni robocze.",agents:"Osoby",rounds:"Rundy",crowd:"Tłum",ownP:"+ Własna persona",run:"Uruchom symulację →",
  crPh:"Twój typ persony, np. Taksówkarz",leans:"Nastawienie",worry:"Główna obawa",share:"Udział",remove:"Usuń",crHint:"Dodana do tłumu jako osobna grupa. Zostaw puste pole nazwy, żeby ją pominąć.",
@@ -1023,11 +1023,12 @@ function sendAsk(text){text=text.trim();if(!text)return;
 
 /* ---------- optional AI voices (api/agent.js on Vercel; off when no key is set there) ---------- */
 const AI={enabled:false,on:false,budget:0};
+const aiCode=()=>{try{return localStorage.getItem("swarmcast.code")||""}catch{return""}};   // access code, entered once on panel.html
 const personaPayload=a=>({name:a.name,role:a.role,group:a.group,bio:a.bio,traits:a.traits,concerns:a.concerns.map(k=>CONCERN_TXT[k]),stance:a.op,start:a.op0,followers:a.followers,
   follows:a.following.map(i=>agents[i]).sort((x,y)=>y.inf-x.inf).slice(0,2).map(f=>`${f.name} (${f.role.toLowerCase()})`)});
 async function aiCall(body){
   const s=history.at(-1),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
-  try{const r=await fetch("api/agent",{method:"POST",headers:{"content-type":"application/json"},signal:ctl.signal,
+  try{const r=await fetch("api/agent",{method:"POST",headers:{"content-type":"application/json","x-access-code":aiCode()},signal:ctl.signal,
       body:JSON.stringify({...body,idea:IDEA,lang:LANG,crowd:{sup:s.sup,opp:s.opp,events:events.slice(-3).map(e=>plain(e.text))}})});
     if(r.status===429){toast(L("AI limit reached — using rules for a while","Limit AI — przez chwilę działają reguły"));return null;}
     const j=r.ok?await r.json():null;return j&&typeof j.text==="string"&&j.text.trim()?j.text.trim():null;}
@@ -1040,7 +1041,7 @@ function aiRewritePost(fresh){
     if(!t||posts!==runPosts)return;p.text=esc(t);p.ai=true;if(lastTab==="live")renderFeed();});}
 function renderAIBtn(){$("#aiBtn").classList.toggle("hide",!AI.enabled);$("#aiBtn").textContent=L("AI voices: ","Głosy AI: ")+(AI.on?L("on","wł."):L("off","wył."));}
 $("#aiBtn").onclick=()=>{AI.on=!AI.on;LS.set("swarmcast.ai",AI.on);renderAIBtn();toast(AI.on?L("Opinion leaders and interviews now written by Claude","Liderzy opinii i wywiady pisane teraz przez Claude"):L("Back to rule-based text","Wracamy do tekstów z reguł"));};
-fetch("api/agent",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.enabled){AI.enabled=true;AI.on=LS.get("swarmcast.ai",true)!==false;renderAIBtn();}}).catch(()=>{});
+fetch("api/agent",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.enabled)$("#toPanel").hidden=false;if(j&&j.enabled&&aiCode()){AI.enabled=true;AI.on=LS.get("swarmcast.ai",true)!==false;renderAIBtn();}}).catch(()=>{});
 
 /* ---------- export / share ---------- */
 function download(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}

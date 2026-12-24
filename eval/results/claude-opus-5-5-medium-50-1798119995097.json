@@ -1,0 +1,427 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "size": 50,
+ "date": "2026-12-24",
+ "usd": 0.12,
+ "items": 1,
+ "mae": 3.3,
+ "bias": 3.3,
+ "corr": null,
+ "maeAgainst": 4.6,
+ "worst": 3.3,
+ "naive50": 21,
+ "naiveMean": null,
+ "oldEngine": 2.3,
+ "passed": false,
+ "pred": {
+  "cows": {
+   "for": 32.300000000000004,
+   "against": 46.36000000000001
+  }
+ },
+ "answers": {
+  "cows": [
+   {
+    "id": 21,
+    "for": 0.15,
+    "neutral": 0.12,
+    "against": 0.73,
+    "reason": "Farmers are being punished for city problems. Forcing everyone to cut cows destroys family farms and our food supply.",
+    "change": "Proof that cuts only hit big polluters near nature areas."
+   },
+   {
+    "id": 22,
+    "for": 0.4,
+    "neutral": 0.3,
+    "against": 0.3,
+    "reason": "Nitrogen targets matter for nature, but forcing every farmer equally feels blunt. I haven't followed it closely.",
+    "change": "Compensation for farmers and targeting only the biggest emitters."
+   },
+   {
+    "id": 23,
+    "for": 0.38,
+    "neutral": 0.27,
+    "against": 0.35,
+    "reason": "Something has to change for nature and housing permits, but cutting all farms equally seems unfair.",
+    "change": "Knowing that nitrogen limits are blocking new housing construction."
+   },
+   {
+    "id": 24,
+    "for": 0.12,
+    "neutral": 0.18,
+    "against": 0.7,
+    "reason": "Leave the farmers alone. They feed us, and this nitrogen business is pushed by The Hague and Brussels.",
+    "change": "Hardly anything; maybe farmers themselves agreeing to it."
+   },
+   {
+    "id": 25,
+    "for": 0.08,
+    "neutral": 0.07,
+    "against": 0.85,
+    "reason": "The nitrogen crisis is exaggerated and used to grab farmland. Forcing farmers to cut cows is absurd.",
+    "change": "Independent research showing nitrogen really harms nature."
+   },
+   {
+    "id": 26,
+    "for": 0.3,
+    "neutral": 0.22,
+    "against": 0.48,
+    "reason": "Targets should be met, but a blanket cut ignores innovation. Let farmers use technology instead of forced reductions.",
+    "change": "Evidence that technical solutions cannot reach the targets."
+   },
+   {
+    "id": 27,
+    "for": 0.15,
+    "neutral": 0.18,
+    "against": 0.67,
+    "reason": "Farmers are the backbone of the countryside. A forced cut for everyone hurts good farmers who already work hard.",
+    "change": "Voluntary buyouts with fair compensation first."
+   },
+   {
+    "id": 28,
+    "for": 0.1,
+    "neutral": 0.12,
+    "against": 0.78,
+    "reason": "The nitrogen targets are unrealistic. Forcing all farmers to shrink herds is government overreach that harms food production.",
+    "change": "Lowering the targets to realistic, scientifically checked levels."
+   },
+   {
+    "id": 29,
+    "for": 0.65,
+    "neutral": 0.15,
+    "against": 0.2,
+    "reason": "Nature is suffering and livestock numbers are too high. If targets aren't met, fewer cows is a logical step.",
+    "change": "Learning that small farms suffer while big polluters escape."
+   },
+   {
+    "id": 30,
+    "for": 0.66,
+    "neutral": 0.14,
+    "against": 0.2,
+    "reason": "We've delayed too long. Livestock is the main nitrogen source, so the herd has to shrink if targets fail.",
+    "change": "Clear proof that a fair, targeted approach works better."
+   },
+   {
+    "id": 11,
+    "for": 0.3,
+    "neutral": 0.35,
+    "against": 0.35,
+    "reason": "Farmers already have it hard; forcing all of them to cut cows feels unfair, though I don't follow nitrogen much.",
+    "change": "Knowing cuts only hit big polluters, not small family farms."
+   },
+   {
+    "id": 12,
+    "for": 0.6,
+    "neutral": 0.2,
+    "against": 0.2,
+    "reason": "Nature and housing are stuck because of nitrogen; if targets aren't met, fewer cows is a fair consequence.",
+    "change": "Evidence that innovation can meet targets without cutting livestock."
+   },
+   {
+    "id": 13,
+    "for": 0.25,
+    "neutral": 0.25,
+    "against": 0.5,
+    "reason": "Living in the countryside I see farmers struggle; a blanket rule for all farmers ignores who actually pollutes.",
+    "change": "Targeted measures for the biggest emitters instead of all farmers."
+   },
+   {
+    "id": 14,
+    "for": 0.55,
+    "neutral": 0.2,
+    "against": 0.25,
+    "reason": "We have to meet nitrogen goals so we can build homes and protect nature; livestock is the biggest source.",
+    "change": "Hearing it applies equally to clean, innovative farms too."
+   },
+   {
+    "id": 15,
+    "for": 0.45,
+    "neutral": 0.2,
+    "against": 0.35,
+    "reason": "Livestock must shrink to reduce nitrogen, but punishing every farmer equally feels too blunt for my rural community.",
+    "change": "Fair compensation and exemptions for farmers who already reduced emissions."
+   },
+   {
+    "id": 16,
+    "for": 0.12,
+    "neutral": 0.13,
+    "against": 0.75,
+    "reason": "Farmers are being made scapegoats; a forced cut for everyone destroys livelihoods while others pollute too.",
+    "change": "Construction, aviation and industry taking equal reductions first."
+   },
+   {
+    "id": 17,
+    "for": 0.55,
+    "neutral": 0.2,
+    "against": 0.25,
+    "reason": "The targets have been ignored for years; there has to be a real consequence or nothing changes.",
+    "change": "Proof that the targets can be met through technical innovation."
+   },
+   {
+    "id": 18,
+    "for": 0.07,
+    "neutral": 0.1,
+    "against": 0.83,
+    "reason": "The nitrogen crisis is exaggerated; the government shouldn't destroy our farmers and food production.",
+    "change": "Little would change it; perhaps independent proof of nitrogen damage."
+   },
+   {
+    "id": 19,
+    "for": 0.2,
+    "neutral": 0.2,
+    "against": 0.6,
+    "reason": "A generic cut for all farmers is too crude; reward innovation instead of punishing everyone.",
+    "change": "Cuts limited to farms near nature areas, with buy-out compensation."
+   },
+   {
+    "id": 20,
+    "for": 0.25,
+    "neutral": 0.35,
+    "against": 0.4,
+    "reason": "We should care for creation, but farmers deserve respect; forcing everyone to cut cows feels harsh.",
+    "change": "Voluntary buy-outs and support for farmers switching to nature-friendly farming."
+   },
+   {
+    "id": 31,
+    "for": 0.42,
+    "neutral": 0.23,
+    "against": 0.35,
+    "reason": "Nitrogen has to come down for nature, but making every farmer cut cows regardless of their situation feels blunt.",
+    "change": "Learning cuts would be targeted at the biggest polluters near nature."
+   },
+   {
+    "id": 32,
+    "for": 0.28,
+    "neutral": 0.37,
+    "against": 0.35,
+    "reason": "I don't really follow the nitrogen issue; farmers already have it hard, so I'm not sure about this.",
+    "change": "Clear evidence that herd cuts unlock housing construction nearby."
+   },
+   {
+    "id": 33,
+    "for": 0.6,
+    "neutral": 0.2,
+    "against": 0.2,
+    "reason": "Targets are there for a reason; if they're missed, livestock has to shrink. Nature can't keep waiting.",
+    "change": "A fair compensation scheme for farmers being guaranteed."
+   },
+   {
+    "id": 34,
+    "for": 0.13,
+    "neutral": 0.14,
+    "against": 0.73,
+    "reason": "Farmers feed us; this is The Hague pushing unrealistic nitrogen rules onto hardworking people.",
+    "change": "Proof that other countries apply the same rules to their farmers."
+   },
+   {
+    "id": 35,
+    "for": 0.1,
+    "neutral": 0.12,
+    "against": 0.78,
+    "reason": "I live among farmers; this would ruin family businesses over targets made up in the city.",
+    "change": "Exemptions for small family farms far from nature areas."
+   },
+   {
+    "id": 36,
+    "for": 0.18,
+    "neutral": 0.32,
+    "against": 0.5,
+    "reason": "Farmers around here are struggling already; forcing all of them to have fewer cows isn't fair.",
+    "change": "Assurance that food prices won't rise."
+   },
+   {
+    "id": 37,
+    "for": 0.64,
+    "neutral": 0.14,
+    "against": 0.22,
+    "reason": "Nature is suffering and we've postponed long enough; a smaller livestock herd is unavoidable.",
+    "change": "Knowing small sustainable farms would be spared the same cuts."
+   },
+   {
+    "id": 38,
+    "for": 0.28,
+    "neutral": 0.25,
+    "against": 0.47,
+    "reason": "A blanket rule for all farmers is unfair; solutions should be worked out with farmers, not forced.",
+    "change": "Farmers' organisations agreeing to the plan."
+   },
+   {
+    "id": 39,
+    "for": 0.38,
+    "neutral": 0.18,
+    "against": 0.44,
+    "reason": "Big agro-industry should pay, not small farmers; cutting cows for everyone hits the wrong people.",
+    "change": "Cuts aimed mainly at large industrial farms and agribusiness."
+   },
+   {
+    "id": 40,
+    "for": 0.14,
+    "neutral": 0.14,
+    "against": 0.72,
+    "reason": "The nitrogen targets themselves are unrealistic; punishing all farmers is the wrong approach.",
+    "change": "Revised, more realistic nitrogen targets backed by new measurements."
+   },
+   {
+    "id": 41,
+    "for": 0.4,
+    "neutral": 0.3,
+    "against": 0.3,
+    "reason": "If targets keep being missed, something has to give. Nature matters, but making every farmer cut feels a bit blunt.",
+    "change": "Learning big polluters cut first while small family farms are spared."
+   },
+   {
+    "id": 42,
+    "for": 0.28,
+    "neutral": 0.3,
+    "against": 0.42,
+    "reason": "Farmers are already under pressure. Forcing all of them to cut cows seems unfair and hurts our food production.",
+    "change": "Compensation for farmers who reduce their herds."
+   },
+   {
+    "id": 43,
+    "for": 0.18,
+    "neutral": 0.17,
+    "against": 0.65,
+    "reason": "Farmers are the backbone of our country. Cutting every farm's cows punishes them all, even the ones doing their best.",
+    "change": "Targeting only the largest polluters, with fair compensation."
+   },
+   {
+    "id": 44,
+    "for": 0.4,
+    "neutral": 0.25,
+    "against": 0.35,
+    "reason": "Rules are rules; if targets aren't met, measures are needed. But treating all farmers the same isn't fair.",
+    "change": "Industry and aviation also having to cut nitrogen."
+   },
+   {
+    "id": 45,
+    "for": 0.42,
+    "neutral": 0.3,
+    "against": 0.28,
+    "reason": "Nature and housing construction are stuck because of nitrogen. If targets fail, fewer cows seems a logical step.",
+    "change": "Evidence that the cut actually unlocks housing construction."
+   },
+   {
+    "id": 46,
+    "for": 0.22,
+    "neutral": 0.3,
+    "against": 0.48,
+    "reason": "I feel sorry for farmers. They feed us and are always being blamed. This goes too far.",
+    "change": "Farmers being fully compensated for lost income."
+   },
+   {
+    "id": 47,
+    "for": 0.82,
+    "neutral": 0.08,
+    "against": 0.1,
+    "reason": "Livestock is the main nitrogen source. Fewer cows is necessary for nature, and frankly long overdue.",
+    "change": "Exemptions for big intensive farms, making it toothless."
+   },
+   {
+    "id": 48,
+    "for": 0.35,
+    "neutral": 0.25,
+    "against": 0.4,
+    "reason": "A blanket rule for all farmers is crude. Better to target the farms near vulnerable nature areas.",
+    "change": "Area-specific approach instead of a nationwide cut."
+   },
+   {
+    "id": 49,
+    "for": 0.45,
+    "neutral": 0.32,
+    "against": 0.23,
+    "reason": "We have to protect nature and get building again. If farmers don't meet the targets, cows must go.",
+    "change": "Hearing it would drive up food prices noticeably."
+   },
+   {
+    "id": 50,
+    "for": 0.5,
+    "neutral": 0.2,
+    "against": 0.3,
+    "reason": "We've delayed for years. The targets must be met, and fewer cows is part of the solution.",
+    "change": "Smaller organic farms being hit as hard as big ones."
+   },
+   {
+    "id": 1,
+    "for": 0.15,
+    "neutral": 0.2,
+    "against": 0.65,
+    "reason": "Farmers are being punished again. They feed us, and the government keeps piling on rules instead of tackling airports and industry.",
+    "change": "Industry and aviation cutting emissions equally first."
+   },
+   {
+    "id": 2,
+    "for": 0.6,
+    "neutral": 0.18,
+    "against": 0.22,
+    "reason": "Nature is suffering and we've postponed too long. If targets aren't met, fewer cows is a fair and necessary step.",
+    "change": "Proof that cuts would ruin small family farms nearby."
+   },
+   {
+    "id": 3,
+    "for": 0.17,
+    "neutral": 0.23,
+    "against": 0.6,
+    "reason": "Why should all farmers pay? It hurts their livelihoods and food gets more expensive for families like mine.",
+    "change": "Guarantee food prices won't rise."
+   },
+   {
+    "id": 4,
+    "for": 0.1,
+    "neutral": 0.12,
+    "against": 0.78,
+    "reason": "Farmers are stewards of the land. A blanket cut on all farmers is unjust and destroys family businesses and rural communities.",
+    "change": "Targeting only the biggest polluters near nature areas."
+   },
+   {
+    "id": 5,
+    "for": 0.5,
+    "neutral": 0.25,
+    "against": 0.25,
+    "reason": "Agriculture causes most nitrogen. If they don't meet the targets, fewer cows makes sense.",
+    "change": "Fair compensation missing for small farmers."
+   },
+   {
+    "id": 6,
+    "for": 0.25,
+    "neutral": 0.3,
+    "against": 0.45,
+    "reason": "I want nature protected, but a cut for all farmers is too blunt. Look at each region instead.",
+    "change": "Region-specific measures instead of a nationwide rule."
+   },
+   {
+    "id": 7,
+    "for": 0.28,
+    "neutral": 0.22,
+    "against": 0.5,
+    "reason": "Nitrogen must come down, but forcing every farmer equally ignores those already doing well. Better tailored solutions.",
+    "change": "Exempting farmers who already reduced emissions."
+   },
+   {
+    "id": 8,
+    "for": 0.08,
+    "neutral": 0.1,
+    "against": 0.82,
+    "reason": "Farmers are scapegoated. The nitrogen figures are questionable, and cutting herds kills the countryside.",
+    "change": "Independent new measurements confirming farms' share."
+   },
+   {
+    "id": 9,
+    "for": 0.3,
+    "neutral": 0.25,
+    "against": 0.45,
+    "reason": "Construction is stuck because of nitrogen, but a blanket rule for all farmers feels heavy-handed. Prefer innovation and buyouts.",
+    "change": "Shows it unblocks housing construction quickly."
+   },
+   {
+    "id": 10,
+    "for": 0.22,
+    "neutral": 0.33,
+    "against": 0.45,
+    "reason": "Farmers have it hard already. I don't really follow nitrogen, but forcing everyone to cut seems unfair.",
+    "change": "Clear info on how much it helps nature."
+   }
+  ]
+ }
+}

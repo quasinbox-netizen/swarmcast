@@ -1,0 +1,15 @@
+# Replaces .gitignore for Vercel uploads: everything here must never be served publicly.
+.git
+.claude
+.vercel
+node_modules
+VENTURE.md
+STATUS.md
+PLAN.md
+CLAUDE.md
+docs
+eval
+tests
+scripts
+*.tmp
+.env*

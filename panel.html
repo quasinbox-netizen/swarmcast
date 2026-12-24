@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarmcast · AI opinion panel</title>
+<meta name="description" content="Ask a synthetic panel that matches the adult population of the Netherlands what it thinks of your idea.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0d0c;--panel:#141716;--panel2:#1b1f1d;--line:#2a302d;--text:#eef2ee;--mute:#9aa59d;--acc:#c6ff3d;--ink:#0b0d0c;--neg:#ff6b6b;--pos:#6be37a;--und:#7c857e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;gap:10px;padding:18px 0;flex-wrap:wrap}
+header a{color:var(--text);text-decoration:none;font-weight:700;font-size:18px}
+.lang{margin-left:auto;display:flex;gap:4px}
+.lang button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.lang button[aria-pressed=true]{border-color:var(--acc);color:var(--text)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:18px 0 10px;letter-spacing:-.8px;text-wrap:balance}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px;min-width:0}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+textarea,input,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:88px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.row>div{flex:1;min-width:190px}.row label{margin-top:0}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--acc);color:var(--ink)}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.hide{display:none!important}
+.err{color:var(--neg);margin-top:12px}
+.prog{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:12px 0}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 14px}
+.big b{display:block;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}
+.big span{font-size:14px;color:var(--mute)}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px;background:var(--bg)}
+.note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:14px 0 0;font-size:14px;color:var(--mute);max-width:72ch}
+ul.pts{list-style:none;margin:0;padding:0}
+ul.pts li{padding:12px 0;border-top:1px solid var(--line)}
+ul.pts li:first-child{border-top:0;padding-top:0}
+.n{font-family:var(--mono);font-size:13px;color:var(--acc);white-space:nowrap}
+.q{color:var(--mute);font-size:14px;margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card{margin-top:0}
+.g{display:grid;grid-template-columns:minmax(120px,190px) 1fr 52px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.g .t{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}.g .t i{display:block;height:100%;background:var(--pos)}
+.g output{font-family:var(--mono);text-align:right}
+.gh{font-size:13px;color:var(--mute);margin:14px 0 4px}
+.p{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.p b.for{color:var(--pos)}.p b.against{color:var(--neg)}.p b.neutral{color:var(--mute)}
+details summary{cursor:pointer;padding:4px 0}
+@media(max-width:720px){.two{grid-template-columns:1fr}.g{grid-template-columns:110px 1fr 46px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="./">Swarmcast</a><span class="mute" data-i="tag"></span><span class="lang"><button data-lang="en">EN</button><button data-lang="pl">PL</button></span></header>
+<main>
+  <h1 data-i="h1"></h1>
+  <p data-i="lead"></p>
+  <p class="note" id="acc"></p>
+  <div class="card hide" id="off"><h2 data-i="offH"></h2><p data-i="offP"></p><p><a href="./" style="color:var(--acc)" data-i="offA"></a></p></div>
+  <form class="card hide" id="form">
+    <label for="idea" data-i="lIdea"></label>
+    <textarea id="idea" maxlength="600" required></textarea>
+    <label for="context" data-i="lCtx"></label>
+    <textarea id="context" maxlength="1500" style="min-height:62px"></textarea>
+    <div class="row">
+      <div><label for="size" data-i="lSize"></label><select id="size"></select></div>
+      <div><label for="code" data-i="lCode"></label><input id="code" type="password" autocomplete="off"></div>
+      <button class="btn" id="run"></button>
+    </div>
+    <p class="mute" style="margin:12px 0 0" data-i="costP"></p>
+    <p class="err hide" id="err" role="alert"></p>
+  </form>
+  <div class="card hide" id="busy" role="status"><span id="busyT"></span><div class="prog"><i id="bar"></i></div><button class="btn ghost" id="stop" type="button" data-i="stop"></button></div>
+  <section id="out" class="hide"></section>
+</main>
+</div>
+<script type="module">
+import {aggregate,breakdown,buildPanel,CHUNK,lean,SIZES} from "./lib/panel.js";
+import ACC from "./lib/accuracy.js";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let LANG=LS.get("swarmcast.lang")||((navigator.language||"").toLowerCase().startsWith("pl")?"pl":"en");if(LANG!=="pl")LANG="en";
+const EST=.025;   // $ per ten respondents, measured in the accuracy test of 2026-12-24
+const TX={
+en:{tag:"AI opinion panel · Netherlands",h1:"What would the Netherlands think of it?",lead:"Swarmcast asks 50 to 200 made-up adults whose age, sex, education, area and 2025 vote match official statistics. An AI model estimates how someone with each profile would answer, and why.",
+ offH:"The panel is switched off",offP:"It uses a paid AI model, so the owner has to switch it on first. The rule-based simulation is free and works now.",offA:"Open the free simulation",
+ lIdea:"Your proposal, worded as people would hear it",lCtx:"Background people would know (optional)",lSize:"Panel size",lCode:"Access code",costP:"Every run costs real money on the owner's AI account. The price shown is an estimate. The real cost appears with the result.",stop:"Stop",
+ run:c=>`Ask the panel (about $${c})`,people:"people",busyQ:(d,n)=>`Asking the panel: ${d} of ${n} people answered`,busyR:"Summing up the reasons…",
+ for:"for",neutral:"neutral or don't know",against:"against",res:"Result",range:(a,b)=>`90% range for support: ${a}–${b}%. It covers only the luck of who is in the panel, not mistakes by the AI.`,
+ main:"Main message",obj:"Why people object",pro:"What people like",imp:"What to change",miss:"What people still need to know",of:(k,n)=>`${k} of ${n} people`,groups:"Support by group",small:"Differences between small groups can be chance. Groups under 8 people are left out.",
+ all:"Every answer",would:"Would shift:",cost:(c,m)=>`This run cost about $${c} (${m}).`,part:(k,n)=>`Only ${k} of ${n} people answered, so the panel no longer matches the population exactly.`,noRep:"The summary of reasons failed. The numbers and the answers below are complete.",dl:"Download .json",again:"New question",
+ accNone:"Accuracy has not been measured yet. Until it is, use the reasons as ideas to check with real people, and do not rely on the percentages.",
+ accYes:(a)=>`Tested on ${a.items} real Dutch survey questions from after the model's knowledge ends: support was off by ${a.mae} points on average (always guessing 50%: ${a.naive50}), at worst by ${a.worst}. On average it came out ${Math.abs(a.bias)} points too ${a.bias<0?"low":"high"}.`+(a.passed?"":" That did not beat simple guessing, so do not rely on the percentages."),
+ E:{code:"Wrong access code.",rate:"Too many attempts. Wait ten minutes.","ai-off":"The panel is switched off.","ai-key":"The AI key was rejected. Check it in Vercel.","upstream-rate":"The AI service is busy. Try again in a minute.",refusal:"The AI declined to judge this proposal. Rewording it may help.",input:"Write a proposal of at least 10 characters.",stopped:"Stopped. Answers already received were still paid for.",net:"The panel did not answer. Try again in a minute."},
+ G:{age:"Age",edu:"Education",sex:"Sex",housing:"Housing",urban:"Area",vote:"Vote in 2025",low:"Lower",mid:"Middle",high:"Higher",m:"Men",f:"Women",owner:"Home owners",renter:"Renters",city:"City",country:"Small town or rural",left:"Left",centre:"Centre and VVD",right:"Right",nonvoter:"Did not vote"},
+ w:{m:"man",f:"woman",low:"lower education",mid:"middle education",high:"higher education",none:"did not vote",other:"small party"}},
+pl:{tag:"Panel opinii AI · Holandia",h1:"Co pomyślałaby o tym Holandia?",lead:"Swarmcast pyta od 50 do 200 wymyślonych dorosłych. Ich wiek, płeć, wykształcenie, okolica i głos w 2025 roku odpowiadają oficjalnym statystykom. Model AI szacuje, jak odpowiedziałby ktoś o takim profilu i dlaczego.",
+ offH:"Panel jest wyłączony",offP:"Korzysta z płatnego modelu AI, więc najpierw musi go włączyć właściciel. Symulacja oparta na regułach jest darmowa i działa od razu.",offA:"Otwórz darmową symulację",
+ lIdea:"Twój pomysł, słowami, które usłyszą ludzie",lCtx:"Tło, które ludzie by znali (opcjonalnie)",lSize:"Wielkość panelu",lCode:"Kod dostępu",costP:"Każde uruchomienie kosztuje prawdziwe pieniądze z konta AI właściciela. Podana cena to szacunek. Rzeczywisty koszt pojawi się przy wyniku.",stop:"Zatrzymaj",
+ run:c=>`Zapytaj panel (ok. $${c})`,people:"osób",busyQ:(d,n)=>`Panel odpowiada: ${d} z ${n} osób`,busyR:"Podsumowuję powody…",
+ for:"za",neutral:"neutralnie lub nie wiem",against:"przeciw",res:"Wynik",range:(a,b)=>`90-procentowy przedział poparcia: ${a}–${b}%. Obejmuje tylko przypadek w doborze osób, a nie błędy AI.`,
+ main:"Najważniejszy wniosek",obj:"Dlaczego ludzie są przeciw",pro:"Co się ludziom podoba",imp:"Co zmienić",miss:"Czego ludzie jeszcze muszą się dowiedzieć",of:(k,n)=>`${k} z ${n} osób`,groups:"Poparcie w grupach",small:"Różnice między małymi grupami mogą być przypadkiem. Grupy poniżej 8 osób pominięto.",
+ all:"Wszystkie odpowiedzi",would:"Zdanie zmieniłoby:",cost:(c,m)=>`To uruchomienie kosztowało ok. $${c} (${m}).`,part:(k,n)=>`Odpowiedziało tylko ${k} z ${n} osób, więc panel nie odpowiada już dokładnie społeczeństwu.`,noRep:"Nie udało się podsumować powodów. Liczby i odpowiedzi poniżej są kompletne.",dl:"Pobierz .json",again:"Nowe pytanie",
+ accNone:"Trafności jeszcze nie zmierzono. Do tego czasu traktuj powody jako pomysły do sprawdzenia z prawdziwymi ludźmi i nie polegaj na procentach.",
+ accYes:(a)=>`Sprawdzone na ${a.items} prawdziwych pytaniach z holenderskich sondaży, nowszych niż wiedza modelu: poparcie różniło się średnio o ${a.mae} pkt (stałe zgadywanie 50%: ${a.naive50}), a najgorzej o ${a.worst}. Panel średnio ${a.bias<0?"zaniżał":"zawyżał"} poparcie o ${Math.abs(a.bias)} pkt.`+(a.passed?"":" To nie jest lepsze od prostego zgadywania, więc nie polegaj na procentach."),
+ E:{code:"Zły kod dostępu.",rate:"Za dużo prób. Odczekaj dziesięć minut.","ai-off":"Panel jest wyłączony.","ai-key":"Klucz AI został odrzucony. Sprawdź go w Vercel.","upstream-rate":"Usługa AI jest zajęta. Spróbuj za minutę.",refusal:"AI odmówiło oceny tego pomysłu. Może pomóc inne sformułowanie.",input:"Wpisz pomysł, co najmniej 10 znaków.",stopped:"Zatrzymano. Za odebrane już odpowiedzi naliczono opłatę.",net:"Panel nie odpowiedział. Spróbuj za minutę."},
+ G:{age:"Wiek",edu:"Wykształcenie",sex:"Płeć",housing:"Mieszkanie",urban:"Okolica",vote:"Głos w 2025",low:"Niższe",mid:"Średnie",high:"Wyższe",m:"Mężczyźni",f:"Kobiety",owner:"Właściciele",renter:"Najemcy",city:"Miasto",country:"Małe miasto lub wieś",left:"Lewica",centre:"Centrum i VVD",right:"Prawica",nonvoter:"Bez głosu"},
+ w:{m:"mężczyzna",f:"kobieta",low:"wykształcenie niższe",mid:"wykształcenie średnie",high:"wykształcenie wyższe",none:"bez głosu",other:"mała partia"}}};
+const t=()=>TX[LANG],pc=x=>Math.round(x*100);
+let last=null,ctl=null,usdPer10=+LS.get("swarmcast.usd10")||EST;
+const est=n=>((n/CHUNK+1.5)*usdPer10).toFixed(2);
+
+function i18n(){document.documentElement.lang=LANG;$$("[data-i]").forEach(e=>e.textContent=t()[e.dataset.i]);$$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  const v=$("#size").value||"100";$("#size").innerHTML=SIZES.map(n=>`<option value="${n}">${n} ${t().people}</option>`).join("");$("#size").value=v;
+  $("#run").textContent=t().run(est(+$("#size").value));$("#acc").textContent=ACC?t().accYes(ACC):t().accNone;if(last)render();}
+$$("[data-lang]").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;LS.set("swarmcast.lang",LANG);i18n();});
+$("#size").onchange=()=>$("#run").textContent=t().run(est(+$("#size").value));
+const show=(id,on)=>$(id).classList.toggle("hide",!on);
+const fail=c=>{$("#err").textContent=t().E[c]||t().E.net;show("#err",true);};
+
+async function api(payload,code,signal){
+  let r;try{r=await fetch("api/panel",{method:"POST",headers:{"content-type":"application/json","x-access-code":code},body:JSON.stringify(payload),signal});}
+  catch(e){throw Object.assign(new Error("net"),{code:signal.aborted?"stopped":"net"});}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"net"),{code:j.error||"net",usd:j.usd||0});return j;}
+
+$("#form").onsubmit=async ev=>{ev.preventDefault();
+  const idea=$("#idea").value.trim(),context=$("#context").value.trim(),size=+$("#size").value,code=$("#code").value.trim();show("#err",false);
+  if(idea.length<10)return fail("input");
+  ctl=new AbortController();const sig=ctl.signal,seed=1+Math.floor(Math.random()*1e6);
+  $("#run").disabled=true;show("#out",false);show("#busy",true);
+  const prog=d=>{$("#busyT").textContent=t().busyQ(d,size);$("#bar").style.width=d/size*100+"%";};prog(0);
+  try{
+    await api({kind:"check"},code,sig);LS.set("swarmcast.code",code);
+    const answers=[];let usd=0,model="",err=null;const todo=[...Array(size/CHUNK).keys()],tries={};
+    // five calls at a time; a failed group gets one more try, a fatal error stops everything
+    await Promise.all(Array.from({length:5},async()=>{while(todo.length&&!(err&&err.fatal)){const k=todo.shift();
+      try{const r=await api({kind:"chunk",idea,context,lang:LANG,size,seed,chunk:k},code,sig);answers.push(...r.answers);usd+=r.usd;model=r.model;prog(answers.length);}
+      catch(e){usd+=e.usd||0;err=e;if(["stopped","code","rate","ai-off","ai-key","refusal"].includes(e.code))e.fatal=true;else if(!tries[k]){tries[k]=1;todo.push(k);await new Promise(r=>setTimeout(r,1500));}}}}));
+    if(err&&err.fatal)throw err;
+    if(answers.length<size*.6)throw err||new Error("net");
+    if(answers.length===size)LS.set("swarmcast.usd10",usdPer10=usd/(size/CHUNK));
+    answers.sort((a,b)=>a.id-b.id);$("#busyT").textContent=t().busyR;
+    let report=null;try{const r=await api({kind:"report",idea,context,lang:LANG,answers:answers.map(a=>({id:a.id,lean:lean(a),reason:a.reason,change:a.change}))},code,sig);report=r.report;usd+=r.usd;}catch(e){usd+=e.usd||0;}
+    last={v:1,date:new Date().toISOString(),idea,context,lang:LANG,size,seed,model,usd,answers,report};render();$("#out").scrollIntoView({block:"start"});
+  }catch(e){fail(e.code);}
+  finally{show("#busy",false);$("#run").disabled=false;$("#run").textContent=t().run(est(size));}
+};
+$("#stop").onclick=()=>ctl?.abort();
+
+function render(){const d=last,x=t(),panel=buildPanel(d.size,d.seed),by=new Map(panel.map(p=>[p.id,p])),ans=new Map(d.answers.map(a=>[a.id,a])),s=aggregate(d.answers,d.seed),n=d.answers.length;
+  const who=p=>`${x.w[p.sex]}, ${p.age}, ${x.w[p.edu]}, ${x.w[p.vote]||p.vote}`;
+  const pts=(l,f)=>`<ul class="pts">${l.map(o=>{const q=o.ids.map(i=>ans.get(i)).filter(Boolean)[0];return`<li><b>${esc(o[f])}</b> <span class="n">${x.of(o.ids.length,n)}</span><br>${esc(o.detail??o.why)}${q&&o.detail?`<p class="q">“${esc(q.reason)}” (${esc(who(by.get(q.id)))})</p>`:""}</li>`;}).join("")}</ul>`;
+  const r=d.report,groups=breakdown(d.answers,panel);let dim="";
+  $("#out").innerHTML=`<div class="card"><h2>${x.res}</h2><p>${esc(d.idea)}</p>
+    <div class="big">${["for","neutral","against"].map(k=>`<div><b style="color:var(--${{for:"pos",neutral:"mute",against:"neg"}[k]})">${pc(s[k])}%</b><span>${x[k]}</span></div>`).join("")}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${s.for*100}%;background:var(--pos)"></i><i style="width:${s.neutral*100}%;background:var(--und)"></i><i style="width:${s.against*100}%;background:var(--neg)"></i></div>
+    <p class="mute" style="margin-top:12px">${x.range(pc(s.lo),pc(s.hi))}</p>${n<d.size?`<p class="err">${x.part(n,d.size)}</p>`:""}
+    <p class="note">${ACC?x.accYes(ACC):x.accNone}</p></div>
+  ${r?`<div class="card"><h2>${x.main}</h2><p style="margin:0">${esc(r.summary)}</p></div>
+  <div class="two" style="margin-top:14px">${r.objections.length?`<div class="card"><h2>${x.obj}</h2>${pts(r.objections,"title")}</div>`:""}${r.reasons_for.length?`<div class="card"><h2>${x.pro}</h2>${pts(r.reasons_for,"title")}</div>`:""}
+  ${r.improvements.length?`<div class="card"><h2>${x.imp}</h2>${pts(r.improvements,"change")}</div>`:""}${r.missing_info.length?`<div class="card"><h2>${x.miss}</h2><ul class="pts">${r.missing_info.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}</div>`:`<div class="card"><p class="err" style="margin:0">${x.noRep}</p></div>`}
+  <div class="card"><h2>${x.groups}</h2><p class="mute">${x.small}</p>${groups.map(g=>`${g.dim!==dim?`<div class="gh">${x.G[dim=g.dim]}</div>`:""}<div class="g"><span>${x.G[g.group]||g.group} <span class="mute">(${g.n})</span></span><span class="t"><i style="width:${g.for*100}%"></i></span><output>${pc(g.for)}%</output></div>`).join("")}</div>
+  <div class="card"><details><summary>${x.all} (${n})</summary>${d.answers.map(a=>`<div class="p"><b class="${lean(a)}">${x[lean(a)]}</b> · ${esc(who(by.get(a.id)))}<br>${esc(a.reason)}<br><span class="mute">${x.would} ${esc(a.change)}</span></div>`).join("")}</details></div>
+  <div class="row"><button class="btn ghost" id="dl">${x.dl}</button><button class="btn ghost" id="again">${x.again}</button></div><p class="mute" style="margin-top:12px">${x.cost(d.usd.toFixed(2),esc(d.model))}</p>`;
+  $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...d,summary:s,groups,panel},null,1)],{type:"application/json"}));a.download="swarmcast-panel.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+  $("#again").onclick=()=>{last=null;show("#out",false);$("#idea").value="";$("#idea").focus();};show("#out",true);}
+
+$("#code").value=LS.get("swarmcast.code")||"";i18n();
+fetch("api/panel",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{const on=!!(j&&j.enabled);show("#form",on);show("#off",!on);const h=new URLSearchParams(location.hash.slice(1)).get("idea");if(h)$("#idea").value=h.slice(0,600);});
+</script>
+</body>
+</html>

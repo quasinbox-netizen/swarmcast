@@ -2,14 +2,14 @@
 // The simulation itself (opinions, numbers, alternate crowds) stays rule-based in the browser;
 // this function only turns a persona + its current stance into words.
 //
-// Off unless the owner sets ANTHROPIC_API_KEY in the Vercel project. GET returns {enabled}.
-// Guard rails: allowed origins only, per-IP and per-instance rate limits, capped input sizes,
+// Off unless the owner sets ANTHROPIC_API_KEY and SWARMCAST_ACCESS_CODE in the Vercel project. GET returns {enabled}.
+// Guard rails: access code (lib/guard.js), allowed origins only, per-IP and per-instance rate limits, capped input sizes,
 // short outputs, and a system prompt that keeps the model in a fictional persona on one topic.
 import Anthropic from "@anthropic-ai/sdk";
+import { body, guard } from "../lib/guard.js";
 
 const MODEL = process.env.SWARMCAST_MODEL || "claude-opus-5-5";
 const FALLBACK_MODELS = /^claude-(opus-5|fable-5|sonnet-5-5)/; // models that accept fallbacks:"default"
-const ALLOWED = [/^https:\/\/swarmcast(-[a-z0-9-]+)?\.vercel\.app$/, /^https:\/\/(www\.)?quasipi\.tech$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
 const PER_IP = 30, WINDOW_MS = 10 * 60 * 1000, PER_INSTANCE_HOUR = 600;
 
 const hits = new Map(); // ip -> [timestamps]   (best effort: resets when the instance is recycled)
@@ -57,20 +57,11 @@ function prompt(b) {
 }
 
 export default async function handler(req, res) {
-  const origin = req.headers.origin || "";
-  if (origin && ALLOWED.some((r) => r.test(origin))) { res.setHeader("Access-Control-Allow-Origin", origin); res.setHeader("Vary", "Origin"); }
-  res.setHeader("Cache-Control", "no-store");
-  const enabled = Boolean(process.env.ANTHROPIC_API_KEY);
-  if (req.method === "OPTIONS") { res.setHeader("Access-Control-Allow-Methods", "GET, POST"); res.setHeader("Access-Control-Allow-Headers", "content-type"); return res.status(204).end(); }
-  if (req.method === "GET") return res.status(200).json({ enabled });
-  if (req.method !== "POST") return res.status(405).json({ error: "method" });
-  if (!enabled) return res.status(503).json({ error: "ai-off" });
-  if (origin && !ALLOWED.some((r) => r.test(origin))) return res.status(403).json({ error: "origin" });
+  if (guard(req, res)) return;
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (limited(ip)) return res.status(429).json({ error: "rate" });
 
-  let b = req.body;
-  if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
+  const b = body(req);
   if (!b || !["post", "interview"].includes(b.kind) || !str(b.idea, 280).trim()) return res.status(400).json({ error: "input" });
   if (b.kind === "interview" && !str(b.question, 200).trim()) return res.status(400).json({ error: "input" });
 
